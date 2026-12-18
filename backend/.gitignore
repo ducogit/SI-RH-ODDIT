@@ -1,0 +1,45 @@
+# Variables sensibles
+.env
+.env.*
+
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Environnements virtuels
+.venv/
+venv/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Schemathesis
+.schemathesis/
+
+# Rapports de tests
+*.html
+report/
+reports/
+
+# Couverture de tests
+.coverage
+.coverage.*
+htmlcov/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+
+uploads/

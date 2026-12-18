@@ -1,0 +1,17 @@
+
+[tool.poe.tasks]
+start = "uvicorn app.main:app --reload"
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers"
+
+markers = [
+    "unit: tests unitaires",
+    "integration: tests d'integration",
+    "endpoint: tests des endpoints API",
+    "security: tests de securite",
+]
