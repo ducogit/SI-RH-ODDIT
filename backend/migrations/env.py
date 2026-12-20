@@ -33,7 +33,7 @@ target_metadata = Base.metadata
 # Utiliser la connexion définie dans settings.py et .env
 config.set_main_option(
     "sqlalchemy.url",
-    DATABASE_URL.replace("%", "%%")
+    DATABASE_URL.render_as_string(hide_password=False).replace("%", "%%")
 )
 
 
