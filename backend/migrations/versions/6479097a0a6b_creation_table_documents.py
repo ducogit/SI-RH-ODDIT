@@ -1,4 +1,4 @@
-will"""creation table documents
+"""creation table documents
 
 Revision ID: 6479097a0a6b
 Revises: 41fd7543b070
