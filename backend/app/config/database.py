@@ -1,15 +1,38 @@
+
+import os
+
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 from app.config.settings import settings
 
 
-# URL de connexion MySQL
-DATABASE_URL = (
-    f"mysql+pymysql://{settings.DB_USER}:"
-    f"{settings.DB_PASSWORD}@{settings.DB_HOST}:"
-    f"{settings.DB_PORT}/{settings.DB_NAME}"
-)
+# Type de base : mysql en local, postgres sur Render
+DB_TYPE = os.getenv("DB_TYPE", "mysql").lower()
+
+if DB_TYPE == "postgres":
+    DATABASE_URL = URL.create(
+        drivername="postgresql+psycopg2",
+        username=settings.DB_USER,
+        password=settings.DB_PASSWORD,
+        host=settings.DB_HOST,
+        port=settings.DB_PORT,
+        database=settings.DB_NAME,
+    )
+
+elif DB_TYPE == "mysql":
+    DATABASE_URL = URL.create(
+        drivername="mysql+pymysql",
+        username=settings.DB_USER,
+        password=settings.DB_PASSWORD,
+        host=settings.DB_HOST,
+        port=settings.DB_PORT,
+        database=settings.DB_NAME,
+    )
+
+else:
+    raise ValueError(f"Type de base de données inconnu : {DB_TYPE}")
 
 
 # Création du moteur de connexion
